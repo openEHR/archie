@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Java 17
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Build and test
+        run: ./gradlew clean build
+
+      - name: Generate aggregate coverage
+        run: ./gradlew jacocoRootReport
+
+      - name: Verify the aggregate coverage report is nonempty
+        run: test -s build/reports/jacoco/jacocoRootReport/jacocoRootReport.xml
+
+      - name: Upload coverage to Codecov
+        if: github.event_name != 'merge_group'
+        uses: codecov/codecov-action@v7
+        with:
+          files: build/reports/jacoco/jacocoRootReport/jacocoRootReport.xml
+          disable_search: true
+          # Public fork PRs upload without a token when this secret is unavailable.
+          token: ${{ secrets.CODECOV_TOKEN }}
