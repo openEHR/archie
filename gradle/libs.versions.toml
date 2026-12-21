@@ -39,7 +39,7 @@ jakarta-json-api = { module = "jakarta.json:jakarta.json-api", version = "2.1.3"
 
 jakarta-xml-bind-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version = "4.0.5" }
 
-jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version = "4.0.9" }
+jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version = "4.0.10" }
 
 jsr305 = { module = "com.google.code.findbugs:jsr305", version = "3.0.2" }
 
