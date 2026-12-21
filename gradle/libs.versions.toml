@@ -1,7 +1,7 @@
 [versions]
 antlr = "4.13.2"
 
-jackson = "2.23.0"
+jackson = "2.23.1"
 jackson_annotations = "2.23"
 jackson3 = "3.3.0"
 
