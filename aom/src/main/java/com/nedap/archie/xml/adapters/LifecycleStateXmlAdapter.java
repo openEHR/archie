@@ -7,12 +7,13 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.adapters.XmlAdapter;
 import org.w3c.dom.Element;
 
+import java.util.Collections;
 import java.util.List;
 
 /**
- * JAXB adapter for deserializing lifecycle_state from XML.
+ * JAXB adapter for lifecycle_state in XML.
  * <p>
- * Supports two XML representations:
+ * Reads two XML representations, and writes the first:
  * 1. Current/simple text form: {@code <lifecycle_state>published</lifecycle_state>}
  * 2. Legacy form with code_string: {@code <lifecycle_state><code_string>published</code_string></lifecycle_state>}
  *
@@ -59,11 +60,19 @@ public class LifecycleStateXmlAdapter extends XmlAdapter<LifecycleStateXmlAdapte
     }
 
     /**
-     * Not implemented for this adapter as marshaling is not required.
+     * Marshals a lifecycle state in the simple text form.
+     *
+     * @param v the lifecycle state
+     * @return a holder with the state as its text content, or null if there is no state
      */
     @Override
     public MixedHolder marshal(String v) {
-        return null;
+        if (v == null) {
+            return null;
+        }
+        MixedHolder holder = new MixedHolder();
+        holder.content = Collections.singletonList(v);
+        return holder;
     }
 
     /**

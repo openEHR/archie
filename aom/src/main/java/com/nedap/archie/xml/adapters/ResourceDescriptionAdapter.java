@@ -36,6 +36,7 @@ public class ResourceDescriptionAdapter extends XmlAdapter<XmlResourceDescriptio
         result.setOriginalNamespace(v.getOriginalNamespace());
         result.setOriginalPublisher(v.getOriginalPublisher());
         result.setOtherContributors(v.getOtherContributors());
+        result.setOtherDetails(convertStringDictionaryListToStringMap(v.getOtherDetails()));
         result.setReferences(convertStringDictionaryListToStringMap(v.getReferences()));
         result.setResourcePackageUri(v.getResourcePackageUri());
         return result;
@@ -59,6 +60,7 @@ public class ResourceDescriptionAdapter extends XmlAdapter<XmlResourceDescriptio
         result.setOriginalNamespace(v.getOriginalNamespace());
         result.setOriginalPublisher(v.getOriginalPublisher());
         result.setOtherContributors(v.getOtherContributors());
+        result.setOtherDetails(convertStringMapIntoStringDictionaryList(v.getOtherDetails()));
         result.setReferences(convertStringMapIntoStringDictionaryList(v.getReferences()));
         result.setResourcePackageUri(v.getResourcePackageUri());
         return result;
@@ -68,6 +70,7 @@ public class ResourceDescriptionAdapter extends XmlAdapter<XmlResourceDescriptio
         List<XmlResourceDescriptionItem> result = new ArrayList<>();
         for(ResourceDescriptionItem item:details.values()) {
             XmlResourceDescriptionItem xmlItem = new XmlResourceDescriptionItem();
+            xmlItem.setCopyright(item.getCopyright());
             xmlItem.setKeywords(item.getKeywords());
             xmlItem.setLanguage(item.getLanguage());
             xmlItem.setMisuse(item.getMisuse());
@@ -84,6 +87,7 @@ public class ResourceDescriptionAdapter extends XmlAdapter<XmlResourceDescriptio
         Map<String, ResourceDescriptionItem> result = new LinkedHashMap<>();
         for(XmlResourceDescriptionItem xmlItem:xmlDetails) {
             ResourceDescriptionItem item = new ResourceDescriptionItem();
+            item.setCopyright(xmlItem.getCopyright());
             item.setKeywords(xmlItem.getKeywords());
             item.setLanguage(xmlItem.getLanguage());
             item.setMisuse(xmlItem.getMisuse());

@@ -2,6 +2,8 @@ package com.nedap.archie.aom.terminology;
 
 
 import com.nedap.archie.aom.ArchetypeModelObject;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -10,6 +12,8 @@ import java.util.Set;
 /**
  * Class whose instances represent any kind of 1:N relationship between a source term and 1-N target terms.
  */
+// Field access, because JAXB does not see members as a property: the getter and setter types differ.
+@XmlAccessorType(XmlAccessType.FIELD)
 public class TerminologyRelation extends ArchetypeModelObject {
 
     /**
