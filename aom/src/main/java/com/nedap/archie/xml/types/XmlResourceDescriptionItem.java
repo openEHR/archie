@@ -18,6 +18,7 @@ import java.util.List;
         "keywords",
         "use",
         "misuse",
+        "copyright",
         "originalResourceUri",
         "otherDetails"
 })
@@ -30,10 +31,19 @@ public class XmlResourceDescriptionItem
     protected List<String> keywords;
     protected String use;
     protected String misuse;
+    protected String copyright;
     @XmlElement(name = "original_resource_uri")
     protected List<StringDictionaryItem> originalResourceUri;
     @XmlElement(name = "other_details")
     protected List<StringDictionaryItem> otherDetails;
+
+    public String getCopyright() {
+        return copyright;
+    }
+
+    public void setCopyright(String copyright) {
+        this.copyright = copyright;
+    }
 
     public TerminologyCode getLanguage() {
         return language;

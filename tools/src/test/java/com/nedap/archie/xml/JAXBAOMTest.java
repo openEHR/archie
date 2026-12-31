@@ -8,6 +8,7 @@ import com.nedap.archie.aom.primitives.ConstraintStatus;
 import com.nedap.archie.aom.rmoverlay.VisibilityType;
 import com.nedap.archie.aom.terminology.ArchetypeTerm;
 import com.nedap.archie.aom.terminology.ArchetypeTerminology;
+import com.nedap.archie.aom.terminology.ValueSet;
 import com.nedap.archie.base.Interval;
 import com.nedap.archie.base.terminology.TerminologyCode;
 import com.nedap.archie.datetime.DateTimeParsers;
@@ -200,6 +201,32 @@ public class JAXBAOMTest {
         AuthoredArchetype unmarshalled = (AuthoredArchetype) unmarshaller.unmarshal(new StringReader(writer.toString()));
         assertEquals("test value", unmarshalled.getOtherMetaData().get("test key"));
         assertEquals("second test value", unmarshalled.getOtherMetaData().get("second test key"));
+    }
+
+    @Test
+    public void valueSetsAndDescriptionSurviveRoundTrip() throws Exception {
+        ResourceDescription description = archetype.getDescription();
+        description.setLifecycleState("published");
+        description.getOtherDetails().put("MD5-CAM-1.0.1", "abc");
+        ResourceDescriptionItem item = new ResourceDescriptionItem();
+        item.setLanguage(TerminologyCode.createFromString("[ISO_639-1::en]"));
+        item.setPurpose("purpose");
+        item.setCopyright("some copyright");
+        description.getDetails().put("en", item);
+        ValueSet valueSet = new ValueSet();
+        valueSet.setId("ac1");
+        valueSet.setMembers(Lists.newArrayList("at1", "at2"));
+        archetype.getTerminology().getValueSets().put("ac1", valueSet);
+
+        StringWriter writer = new StringWriter();
+        JAXBUtil.getArchieJAXBContext().createMarshaller().marshal(archetype, writer);
+        Archetype unmarshalled = (Archetype) JAXBUtil.getArchieJAXBContext().createUnmarshaller()
+                .unmarshal(new StringReader(writer.toString()));
+
+        assertEquals("published", unmarshalled.getDescription().getLifecycleState());
+        assertEquals("abc", unmarshalled.getDescription().getOtherDetails().get("MD5-CAM-1.0.1"));
+        assertEquals("some copyright", unmarshalled.getDescription().getDetails().get("en").getCopyright());
+        assertEquals(valueSet.getMembers(), unmarshalled.getTerminology().getValueSets().get("ac1").getMembers());
     }
 
     @Test
